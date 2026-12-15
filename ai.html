@@ -1,0 +1,2894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#081C16" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="format-detection" content="telephone=no" />
+<title>Devbhoomi — Taxi &amp; Hotel Booking across Himachal Pradesh</title>
+<meta name="description" content="Devbhoomi is a Himachal Pradesh travel platform for taxi booking and hotel booking — from Shimla and Manali to Spiti, Dharamshala and beyond." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+<link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300..800&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A1F19'/%3E%3Cpath d='M6 23l6.5-9.5 3.8 5.2L19.5 15 26 23z' fill='%23DDBA7E'/%3E%3C/svg%3E" />
+
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ============================================================
+   DEVBHOOMI — PREMIUM ALPINE EDITORIAL REDESIGN
+   Palette deepened · typography scaled · shadows layered
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+:root {
+  /* Deepened, richer palette */
+  --ink: #0A1F19;
+  --ink-deep: #050E0B;
+  --ink-soft: #16332A;
+  --cream: #F5F1E7;
+  --paper: #FBF8F1;
+  --sand: #E7DDCB;
+  --gold: #B8853A;
+  --gold-soft: #DDBA7E;
+  --gold-ink: #7A4E1C;
+  --muted: #5A6960;
+  --muted-light: rgba(245, 241, 231, 0.72);
+
+  --line: rgba(10, 31, 25, 0.10);
+  --line-strong: rgba(10, 31, 25, 0.16);
+  --line-dark: rgba(245, 241, 231, 0.11);
+  --line-gold: rgba(221, 186, 126, 0.26);
+
+  --shadow-sm: 0 1px 2px rgba(5, 14, 11, 0.05);
+  --shadow-md: 0 18px 48px -30px rgba(5, 14, 11, 0.32);
+  --shadow-lg: 0 48px 96px -48px rgba(5, 14, 11, 0.42);
+  --shadow-card: 0 1px 0 rgba(5, 14, 11, 0.04), 0 32px 72px -48px rgba(5, 14, 11, 0.34);
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --header-h: 80px;
+  --header-total: calc(var(--header-h) + var(--safe-top));
+  --container: 1280px;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
+  text-rendering: optimizeLegibility;
+}
+
+body.modal-open, body.nav-open { overflow: hidden; }
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+ul { list-style: none; padding: 0; }
+input, button, textarea, select { font-family: inherit; }
+
+::selection { background: var(--gold-soft); color: var(--ink-deep); }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: top 0.3s var(--ease);
+}
+.skip-link:focus { top: calc(1rem + var(--safe-top)); }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 3rem);
+}
+
+/* Premium fine grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 130;
+  pointer-events: none;
+  background: rgba(184, 133, 58, 0.05);
+}
+.scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.08s linear;
+}
+
+/* ---------- TYPOGRAPHY SYSTEM ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: 1.5rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  flex: none;
+}
+
+.section { padding-block: clamp(5rem, 10vw, 9rem); position: relative; }
+
+.section__head {
+  max-width: 820px;
+  margin: 0 0 clamp(3rem, 6vw, 5rem);
+  text-align: left;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(2.15rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.section__title em { font-style: italic; font-weight: 300; color: var(--gold-ink); }
+
+.section__lead {
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+:where(section, article, footer)[id] { scroll-margin-top: calc(var(--header-total) + 16px); }
+
+/* ---------- BUTTONS — refined premium ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 1rem 1.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease),
+              border-color 0.4s var(--ease), transform 0.4s var(--ease),
+              box-shadow 0.4s var(--ease);
+}
+.btn svg { flex: none; transition: transform 0.4s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn--primary {
+  background: linear-gradient(180deg, #EFC98A 0%, #D3A055 100%);
+  color: #241A0C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 2px rgba(184, 133, 58, 0.20),
+    0 8px 24px -8px rgba(184, 133, 58, 0.35);
+}
+.btn--primary:hover {
+  background: linear-gradient(180deg, #F4D49B 0%, #DCAE64 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 2px 4px rgba(184, 133, 58, 0.22),
+    0 16px 32px -12px rgba(184, 133, 58, 0.45);
+}
+
+.btn--primary-old {
+  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 100%);
+  color: #241A0C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 2px rgba(184, 133, 58, 0.20),
+    0 8px 24px -8px rgba(184, 133, 58, 0.30);
+}
+.btn--primary-old:hover {
+  background: linear-gradient(180deg, #EFD3A4 0%, #C99449 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 4px rgba(184, 133, 58, 0.22),
+    0 16px 32px -12px rgba(184, 133, 58, 0.42);
+}
+
+.btn--outline {
+  border-color: rgba(245, 241, 231, 0.40);
+  color: var(--cream);
+  background: rgba(5, 14, 11, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn--outline:hover {
+  background: rgba(5, 14, 11, 0.36);
+  border-color: rgba(245, 241, 231, 0.68);
+  transform: translateY(-1px);
+}
+
+.btn--auth {
+  padding: 0.62rem 1.2rem;
+  min-height: 42px;
+  font-size: 0.82rem;
+  letter-spacing: 0.045em;
+  border-color: var(--h-line);
+  color: var(--h-text);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
+              color 0.3s var(--ease);
+}
+.btn--auth:hover {
+  border-color: var(--h-text);
+  background: var(--h-text);
+  color: var(--h-inverse, var(--ink));
+}
+
+/* ============================================================
+   HEADER — refined glass state
+   ============================================================ */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 120;
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  --h-text: var(--cream);
+  --h-muted: rgba(245, 241, 231, 0.76);
+  --h-line: rgba(245, 241, 231, 0.20);
+  --h-inverse: var(--ink);
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 14, 11, 0.78) 0%,
+    rgba(5, 14, 11, 0.46) 60%,
+    rgba(5, 14, 11, 0) 100%
+  );
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease),
+              backdrop-filter 0.5s var(--ease), transform 0.45s var(--ease);
+  will-change: transform;
+}
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--h-line);
+  opacity: 1;
+  transition: opacity 0.5s var(--ease), background 0.5s var(--ease);
+}
+.site-header.is-stuck {
+  background: rgba(245, 241, 231, 0.94);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 1px 0 var(--line);
+  --h-text: var(--ink);
+  --h-muted: var(--muted);
+  --h-line: var(--line);
+  --h-inverse: var(--cream);
+}
+.site-header.is-stuck::after { opacity: 1; }
+
+@media (min-width: 981px) {
+  .site-header:not(.is-stuck) .brand__name,
+  .site-header:not(.is-stuck) .nav__link,
+  .site-header:not(.is-stuck) .btn--auth {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 0.8rem; flex: none; transition: opacity 0.3s var(--ease); }
+.brand:hover { opacity: 0.82; }
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--gold-soft) 0%, var(--gold) 100%);
+  color: var(--ink-deep);
+  flex: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(184, 133, 58, 0.55);
+}
+
+.brand__text { display: flex; flex-direction: column; line-height: 1.02; }
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  color: var(--h-text);
+  transition: color 0.4s var(--ease);
+}
+.brand__tag {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+  margin-top: 5px;
+  transition: color 0.4s var(--ease);
+}
+
+.nav { display: flex; align-items: center; gap: 2.6rem; }
+.nav__list { display: flex; align-items: center; gap: 2rem; }
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--h-muted);
+  transition: color 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+.nav__link:hover,
+.nav__link[aria-current='true'] { color: var(--h-text); }
+.nav__link:hover::after,
+.nav__link[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  position: relative;
+  z-index: 3;
+  margin-left: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.nav-toggle span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--h-text);
+  transition: transform 0.35s var(--ease), opacity 0.25s var(--ease),
+              background 0.35s var(--ease);
+}
+.nav-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 14, 11, 0.60);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+/* ============================================================
+   HERO — dramatic mountain edit
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: calc(var(--header-total) + 3.5rem);
+  padding-bottom: calc(clamp(3.5rem, 8vw, 6.5rem) + var(--safe-bottom));
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  background: var(--ink-deep);
+}
+
+.hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero__media picture { display: block; width: 100%; height: 100%; }
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  animation: heroZoom 28s var(--ease-out) both;
+}
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top,
+      rgba(5, 14, 11, 0.96) 0%,
+      rgba(5, 14, 11, 0.72) 32%,
+      rgba(5, 14, 11, 0.20) 66%,
+      rgba(5, 14, 11, 0.46) 100%),
+    radial-gradient(circle at 78% 22%, rgba(184, 133, 58, 0.12), transparent 55%);
+}
+
+.hero__content { max-width: 860px; }
+.hero .eyebrow { color: var(--gold-soft); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+
+.hero__title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(2.9rem, 8vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.046em;
+  color: var(--cream);
+  text-wrap: balance;
+  margin-bottom: 1.75rem;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.hero__title em { font-style: italic; font-weight: 300; color: var(--gold-soft); }
+
+.hero__sub {
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.72;
+  color: rgba(245, 241, 231, 0.90);
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.38);
+}
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: clamp(2.75rem, 5.5vw, 4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-gold);
+  max-width: 640px;
+}
+.hero__stats li { flex: 1 1 0; min-width: 110px; padding-right: 1.2rem; }
+.hero__stats li + li { padding-left: 1.5rem; border-left: 1px solid rgba(221, 186, 126, 0.16); }
+.hero__stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+}
+.hero__stats span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 231, 0.66);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================================
+   SERVICES — premium editorial cards
+   ============================================================ */
+
+.services { background: var(--cream); }
+
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 3vw, 2.5rem); }
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out),
+              border-color 0.6s var(--ease);
+}
+.service-card:hover,
+.service-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 1px 0 rgba(5, 14, 11, 0.04), 0 40px 80px -46px rgba(5, 14, 11, 0.48);
+  border-color: rgba(184, 133, 58, 0.30);
+}
+
+.service-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--sand), var(--cream));
+}
+.service-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 14, 11, 0.42), transparent 58%);
+  opacity: 0.92;
+  transition: opacity 0.6s var(--ease);
+}
+.service-card:hover .service-card__media::after { opacity: 1; }
+
+.service-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.service-card:hover .service-card__media img { transform: scale(1.05); }
+
+.service-card__badge {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+  background: rgba(245, 241, 231, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.25);
+}
+
+.service-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 3.4vw, 2.75rem);
+  flex: 1;
+}
+
+.service-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.service-card__label::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  margin-top: 0.85rem;
+  color: var(--ink);
+}
+
+.service-card__text {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--muted);
+  text-wrap: pretty;
+  max-width: 55ch;
+}
+
+.service-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+  margin-bottom: 1.9rem;
+}
+.service-card__meta li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.service-card:hover .service-card__meta li {
+  border-color: rgba(184, 133, 58, 0.24);
+  color: var(--gold-ink);
+  background: rgba(221, 186, 126, 0.10);
+}
+
+.service-card__btn {
+  margin-top: auto;
+  background: linear-gradient(180deg, #EFC98A 0%, #D3A055 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 1px 2px rgba(184, 133, 58, 0.20),
+    0 8px 20px -8px rgba(184, 133, 58, 0.30);
+}
+.service-card__btn:hover {
+  background: linear-gradient(180deg, #F4D49B 0%, #DCAE64 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 2px 4px rgba(184, 133, 58, 0.24),
+    0 16px 28px -12px rgba(184, 133, 58, 0.42);
+}
+
+/* ============================================================
+   EXPLORE — editorial destination grid
+   ============================================================ */
+
+.explore { background: var(--paper); border-top: 1px solid var(--line); overflow: hidden; }
+
+.dest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 1.9rem); }
+
+.dest-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.dest-card:hover,
+.dest-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 56px -30px rgba(5, 14, 11, 0.55);
+}
+.dest-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, var(--ink-soft), var(--ink));
+}
+.dest-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.dest-card:hover .dest-card__media img { transform: scale(1.06); }
+.dest-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top,
+    rgba(5, 14, 11, 0.96) 0%,
+    rgba(5, 14, 11, 0.72) 26%,
+    rgba(5, 14, 11, 0.05) 60%,
+    rgba(5, 14, 11, 0.22) 100%);
+  transition: opacity 0.6s var(--ease);
+}
+.dest-card__body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(1.4rem, 2.6vw, 2.1rem);
+  color: var(--cream);
+}
+.dest-card__district {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 0.75rem;
+}
+.dest-card__district::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+.dest-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.08;
+}
+.dest-card__text {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(245, 241, 231, 0.76);
+  max-width: 42ch;
+}
+.dest-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.dest-card:hover .dest-card__cta,
+.dest-card:focus-visible .dest-card__cta { opacity: 1; transform: none; }
+.dest-card__cta svg { transition: transform 0.4s var(--ease); }
+.dest-card:hover .dest-card__cta svg { transform: translateX(3px); }
+
+/* ============================================================
+   WHY — dark, rich contrast
+   ============================================================ */
+
+.why { background: var(--ink); color: var(--cream); overflow: hidden; }
+.why::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  right: -18%;
+  width: 54rem;
+  height: 54rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 133, 58, 0.14), transparent 62%);
+  pointer-events: none;
+}
+.why .eyebrow { color: var(--gold-soft); }
+.why .section__title { color: var(--cream); }
+.why .section__title em { color: var(--gold-soft); }
+.why .section__lead { color: var(--muted-light); }
+
+.why__grid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(2.75rem, 6vw, 5.5rem);
+  align-items: start;
+  position: relative;
+}
+.why__aside { position: sticky; top: calc(var(--header-total) + 2.75rem); }
+.why__aside .section__lead { margin-bottom: 2.5rem; }
+
+.feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.75rem, 3.4vw, 3.25rem); }
+.feature { padding-block: clamp(1.6rem, 2.8vw, 2.25rem); border-top: 1px solid var(--line-dark); }
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--gold-soft);
+  margin-bottom: 1.2rem;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease),
+              transform 0.4s var(--ease), color 0.4s var(--ease);
+}
+.feature:hover .feature__icon {
+  background: rgba(184, 133, 58, 0.16);
+  border-color: rgba(184, 133, 58, 0.55);
+  color: var(--gold-soft);
+  transform: translateY(-2px);
+}
+.feature__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  color: var(--cream);
+  margin-bottom: 0.55rem;
+}
+.feature__text { font-size: 0.88rem; line-height: 1.72; color: rgba(245, 241, 231, 0.62); text-wrap: pretty; }
+
+/* ============================================================
+   CTA BAND — dramatic mountain invitation
+   ============================================================ */
+
+.cta-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(5rem, 11vw, 9rem);
+  text-align: center;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.cta-band__media { position: absolute; inset: 0; z-index: -2; background: var(--ink); }
+.cta-band__media img { width: 100%; height: 100%; object-fit: cover; }
+.cta-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgba(5, 14, 11, 0.74), rgba(5, 14, 11, 0.95) 72%),
+    linear-gradient(180deg, rgba(5, 14, 11, 0.58), rgba(5, 14, 11, 0.88));
+}
+.cta-band .eyebrow { color: var(--gold-soft); }
+
+.cta-band__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.8vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.01;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.42);
+}
+.cta-band__title em { font-style: italic; font-weight: 300; color: var(--gold-soft); }
+.cta-band__text {
+  max-width: 52ch;
+  margin: 1.5rem auto 0;
+  font-size: clamp(0.98rem, 1.45vw, 1.08rem);
+  line-height: 1.72;
+  color: rgba(245, 241, 231, 0.82);
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.cta-band__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2.5rem; }
+
+/* ============================================================
+   FOOTER — refined deep
+   ============================================================ */
+
+.site-footer {
+  background: var(--ink-deep);
+  color: var(--cream);
+  padding-top: clamp(4rem, 8vw, 6rem);
+  padding-bottom: calc(clamp(2rem, 3.4vw, 2.5rem) + var(--safe-bottom));
+  padding-left: max(0px, var(--safe-left));
+  padding-right: max(0px, var(--safe-right));
+  position: relative;
+}
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(221, 186, 126, 0.38), transparent);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr 1fr 1.2fr;
+  gap: clamp(2.25rem, 4.4vw, 4rem);
+  padding-bottom: clamp(2.75rem, 5.5vw, 4rem);
+}
+.brand--footer { --h-text: var(--cream); --h-muted: rgba(245, 241, 231, 0.56); }
+
+.footer__desc { margin-top: 1.5rem; max-width: 34ch; font-size: 0.9rem; line-height: 1.74; color: rgba(245, 241, 231, 0.56); }
+.socials { display: flex; gap: 0.55rem; margin-top: 1.9rem; }
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 241, 231, 0.14);
+  color: rgba(245, 241, 231, 0.66);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+              border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.socials a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink-deep);
+  transform: translateY(-2px);
+}
+.footer__title {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 231, 0.44);
+  margin-bottom: 1.3rem;
+}
+.footer__title--spaced { margin-top: 2.35rem; }
+.footer__list { display: flex; flex-direction: column; gap: 0.7rem; }
+.footer__link {
+  display: inline-block;
+  padding: 0.15rem 0;
+  font-size: 0.9rem;
+  color: rgba(245, 241, 231, 0.70);
+  transition: color 0.3s var(--ease), padding-left 0.3s var(--ease);
+}
+.footer__link:hover { color: var(--gold-soft); padding-left: 4px; }
+.footer__contact { display: flex; flex-direction: column; gap: 1.15rem; }
+.footer__contact li {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(245, 241, 231, 0.70);
+}
+.footer__contact svg { flex: none; margin-top: 3px; color: var(--gold-soft); }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 241, 231, 0.09);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: rgba(245, 241, 231, 0.42);
+}
+
+/* ============================================================
+   MODAL — premium auth surface
+   ============================================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: calc(1.25rem + var(--safe-top)) 1.25rem calc(1.25rem + var(--safe-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+}
+.modal.is-open { opacity: 1; visibility: visible; }
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 14, 11, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.modal__panel {
+  position: relative;
+  width: min(100%, 440px);
+  padding: clamp(2rem, 4vw, 2.75rem);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.5s var(--ease-out);
+  will-change: transform;
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.modal.is-open .modal__panel { transform: none; }
+.modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.modal__close:hover { background: rgba(10, 31, 25, 0.07); color: var(--ink); }
+.modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+.modal__text { margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.65; color: var(--muted); }
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 1.6rem;
+  padding: 4px;
+  background: rgba(10, 31, 25, 0.06);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.auth-tab {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.auth-tab.is-active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(5, 14, 11, 0.08), 0 4px 14px -4px rgba(5, 14, 11, 0.16);
+}
+.auth-tab:hover:not(.is-active) { color: var(--ink); }
+
+.auth-tabs + .auth-form { margin-top: 1.2rem; }
+
+.auth-form { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.6rem; }
+.auth-form[hidden], .auth-view[hidden] { display: none !important; }
+
+.auth-row { display: flex; justify-content: flex-end; margin-top: -0.35rem; }
+.auth-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-ink);
+  transition: color 0.2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.auth-link:hover { color: var(--gold); text-decoration: underline; }
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.auth-back:hover { background: rgba(10, 31, 25, 0.06); color: var(--ink); }
+
+.form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-field label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.form-field input::placeholder { color: rgba(90, 105, 96, 0.5); }
+.form-field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(184, 133, 58, 0.16);
+}
+.form-field input[aria-invalid='true'] {
+  border-color: #B43E30;
+  box-shadow: 0 0 0 4px rgba(180, 62, 48, 0.12);
+}
+.auth-form__submit { width: 100%; margin-top: 0.5rem; }
+.auth-form__note {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-sm);
+  background: rgba(184, 133, 58, 0.12);
+  color: var(--gold-ink);
+}
+.auth-form__note.is-error { background: rgba(180, 62, 48, 0.1); color: #9B3A2C; }
+.auth-form__note[hidden] { display: none !important; }
+
+/* ============================================================
+   TOAST + FLOATING UI
+   ============================================================ */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.5rem + var(--safe-bottom));
+  z-index: 300;
+  max-width: min(92vw, 440px);
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-out), opacity 0.4s var(--ease);
+}
+.toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
+
+.mobile-bar {
+  position: fixed;
+  left: max(1rem, var(--safe-left));
+  right: max(1rem, var(--safe-right));
+  bottom: calc(1rem + var(--safe-bottom));
+  z-index: 115;
+  display: none;
+  gap: 0.55rem;
+  padding: 0.55rem;
+  background: rgba(245, 241, 231, 0.96);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-radius: 20px;
+  border: 1px solid rgba(10, 31, 25, 0.08);
+  box-shadow: 0 28px 56px -28px rgba(5, 14, 11, 0.55);
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  transition: transform 0.5s var(--ease-out), opacity 0.35s var(--ease);
+  will-change: transform;
+}
+.mobile-bar.is-visible { transform: translateY(0); opacity: 1; }
+.mobile-bar__btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  transition: background 0.3s var(--ease), transform 0.2s var(--ease);
+}
+.mobile-bar__btn:last-child { background: linear-gradient(180deg, #EFC98A 0%, #D3A055 100%); color: #241A0C; }
+.mobile-bar__btn:active { transform: scale(0.97); }
+.mobile-bar__btn svg { flex: none; }
+
+.back-to-top {
+  position: fixed;
+  right: max(1rem, var(--safe-right));
+  bottom: calc(1rem + var(--safe-bottom));
+  z-index: 100;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease-out),
+              background 0.3s var(--ease);
+}
+.back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { background: var(--gold); color: var(--ink-deep); }
+.back-to-top:active { transform: scale(0.94); }
+
+img.blur-up { opacity: 0; transition: opacity 0.7s var(--ease); }
+img.blur-up.is-loaded { opacity: 1; }
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+  will-change: opacity, transform;
+}
+html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js .reveal { opacity: 1; transform: none; }
+  .hero__media img { animation: none; }
+  .modal__panel { transform: none !important; }
+  .mobile-bar { transform: none !important; }
+}
+
+@media (pointer: fine) and (hover: hover) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--ink-soft); border-radius: 999px; border: 2px solid var(--cream); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-ink); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1180px) { .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 1024px) {
+  .nav { gap: 1.7rem; }
+  .nav__list { gap: 1.3rem; }
+  .nav__link { font-size: 0.82rem; }
+  .why__grid { grid-template-columns: 1fr; }
+  .why__aside { position: static; }
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1.1fr; }
+  .footer__col:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 980px) {
+  :root { --header-h: 72px; }
+
+  body.nav-open .site-header:not(.is-stuck) { background: none; }
+  body.nav-open .site-header:not(.is-stuck) .brand__name { color: var(--ink); }
+  body.nav-open .site-header:not(.is-stuck) .brand__tag { color: var(--muted); }
+
+  .nav-toggle { display: inline-flex; }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    height: 100vh;
+    height: 100dvh;
+    width: min(88vw, 400px);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: calc(var(--header-total) + 1.5rem) 1.85rem 2rem;
+    padding-bottom: calc(2rem + var(--safe-bottom));
+    background: var(--cream);
+    box-shadow: -30px 0 70px -34px rgba(5, 14, 11, 0.6);
+    transform: translateX(102%);
+    transition: transform 0.5s var(--ease-out);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    --h-text: var(--ink);
+    --h-muted: var(--muted);
+    --h-line: var(--line);
+    counter-reset: nav-num;
+  }
+  .nav.is-open { transform: none; }
+  .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.15rem 0.15rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 500;
+    letter-spacing: -0.016em;
+    border-bottom: 1px solid var(--line);
+    counter-increment: nav-num;
+    text-shadow: none !important;
+  }
+  .nav__link::before {
+    content: counter(nav-num, decimal-leading-zero);
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold-ink);
+    opacity: 0.75;
+    flex: none;
+  }
+  .nav__link::after { display: none; }
+  .nav__link:hover { padding-left: 0.4rem; }
+
+  .nav__actions { margin-top: 2rem; }
+  .btn--auth {
+    width: 100%;
+    min-height: 52px;
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    text-shadow: none !important;
+  }
+  .btn--auth:hover {
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+    color: var(--cream);
+  }
+  body.nav-open .nav-toggle span { background: var(--ink); }
+
+  .site-header.is-hidden { transform: translateY(-100%); }
+
+  .service-grid { grid-template-columns: 1fr; max-width: 860px; margin-inline: auto; }
+  .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .hero { min-height: 92vh; min-height: 92svh; }
+  .hero__content { max-width: 100%; }
+}
+
+@media (max-width: 720px) {
+  :root { --header-h: 64px; }
+
+  .section { padding-block: clamp(3.75rem, 9.5vw, 5.25rem); }
+  .section__head { margin-bottom: 2.4rem; }
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--header-total) + 1.75rem);
+    padding-bottom: calc(2.75rem + var(--safe-bottom));
+  }
+
+  .hero__media img { object-position: center 40%; animation: none; }
+
+  .hero__overlay {
+    background:
+      linear-gradient(to bottom,
+        rgba(5, 14, 11, 0.15) 0%,
+        rgba(5, 14, 11, 0.10) 30%,
+        rgba(5, 14, 11, 0.03) 50%,
+        transparent 62%),
+      linear-gradient(to top,
+        rgba(5, 14, 11, 0.96) 0%,
+        rgba(5, 14, 11, 0.80) 20%,
+        rgba(5, 14, 11, 0.52) 42%,
+        rgba(5, 14, 11, 0.18) 68%,
+        rgba(5, 14, 11, 0.42) 100%),
+      radial-gradient(ellipse at 22% 100%, rgba(184, 133, 58, 0.10), transparent 58%);
+  }
+
+  .hero__title {
+    font-size: clamp(2.3rem, 9.5vw, 3.15rem);
+    letter-spacing: -0.038em;
+    line-height: 1.02;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 4px 18px rgba(0, 0, 0, 0.45),
+      0 12px 44px rgba(0, 0, 0, 0.30);
+  }
+
+  .hero__sub {
+    font-size: 0.98rem;
+    color: rgba(245, 241, 231, 0.96);
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 3px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero .eyebrow {
+    color: var(--gold-soft);
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero__stats strong {
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 3px 12px rgba(0, 0, 0, 0.35);
+  }
+  .hero__stats span {
+    color: rgba(245, 241, 231, 0.78);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero__cta { flex-direction: column; align-items: stretch; }
+  .hero__cta .btn { width: 100%; }
+  .hero__stats { margin-top: 2.25rem; padding-top: 1.5rem; }
+  .hero__stats li { min-width: 92px; padding-right: 0.75rem; }
+  .hero__stats li + li { padding-left: 0.95rem; }
+  .hero__stats strong { font-size: 1.4rem; }
+  .hero__stats span { font-size: 0.56rem; letter-spacing: 0.18em; }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .service-card { max-width: none; transform: none !important; }
+  .service-card__media { aspect-ratio: 16 / 10; }
+  .service-card__body { padding: 1.6rem 1.4rem 1.7rem; }
+  .service-card__btn { width: 100%; }
+
+  .dest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-snap-type: none;
+  }
+  .dest-card { flex: none; width: 100%; max-width: none; aspect-ratio: 4 / 3; scroll-snap-align: none; }
+  .dest-card__cta { opacity: 1; transform: none; }
+  .dest-card__body { padding: 1.35rem 1.35rem 1.45rem; }
+  .dest-card__title { font-size: 1.45rem; }
+  .dest-card__text { font-size: 0.86rem; }
+
+  .feature-list { grid-template-columns: 1fr; }
+  .feature { padding-block: 1.6rem; }
+
+  .cta-band__actions { flex-direction: column; align-items: stretch; }
+  .cta-band__actions .btn { width: 100%; }
+
+  .footer__grid { grid-template-columns: 1fr; gap: 2.4rem; }
+  .footer__col:last-child { grid-column: auto; }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .mobile-bar { display: flex; }
+  .back-to-top {
+    bottom: calc(5.85rem + var(--safe-bottom));
+    right: max(1rem, var(--safe-right));
+    width: 44px;
+    height: 44px;
+  }
+
+  .modal { padding: 1rem; align-items: center; place-items: center; }
+  .modal__panel {
+    width: min(100%, 390px);
+    max-width: 390px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    margin: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    border-radius: var(--r-xl);
+    padding: 2.15rem 1.55rem calc(1.6rem + var(--safe-bottom));
+    transform: translateY(18px) scale(0.98);
+    transition: transform 0.4s var(--ease-out);
+    will-change: transform;
+  }
+  .modal.is-open .modal__panel { transform: translateY(0) scale(1); }
+
+  .modal__panel::before { display: none; }
+  .modal__close {
+    top: 1rem;
+    right: 0.9rem;
+    width: 40px;
+    height: 40px;
+    background: rgba(10, 31, 25, 0.05);
+  }
+
+  .modal:has(#authForgot:not([hidden])) { padding: 1rem; align-items: center; place-items: center; }
+  .modal:has(#authForgot:not([hidden])) .modal__panel {
+    width: min(100%, 400px);
+    max-width: 400px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    margin: 0;
+    border-radius: var(--r-xl);
+    padding-top: 2.15rem;
+    padding-bottom: 1.6rem;
+    transform: translateY(0);
+  }
+  .modal:has(#authForgot:not([hidden])) .modal__panel::before { display: none; }
+  .modal__panel.is-dragging { transition: none; }
+
+  .toast { bottom: calc(6.1rem + var(--safe-bottom)); border-radius: 16px; font-size: 0.84rem; }
+
+  html.js .reveal { transition-delay: calc(var(--i, 0) * 50ms); }
+}
+
+@media (max-width: 520px) {
+  .brand__tag { display: none; }
+  .brand__name { font-size: 1.12rem; }
+  .btn { padding: 0.9rem 1.4rem; font-size: 0.88rem; min-height: 50px; }
+
+  .hero__stats { flex-direction: column; gap: 0.9rem; border-top: 0; padding-top: 0; }
+  .hero__stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0;
+    border-left: 0 !important;
+  }
+  .hero__stats strong { font-size: 1.3rem; }
+  .hero__stats span { margin-top: 0; }
+
+  .nav { width: 100vw; }
+  .nav__link { font-size: 1.1rem; }
+}
+
+@media (max-width: 380px) {
+  :root { --header-h: 60px; }
+  .hero__title { font-size: 2.05rem; }
+  .section__title { font-size: 1.8rem; }
+  .brand__mark { width: 36px; height: 36px; border-radius: 10px; }
+  .modal__panel { padding-left: 1.4rem; padding-right: 1.4rem; }
+  .mobile-bar__btn { font-size: 0.82rem; padding: 0.75rem 0.5rem; }
+}
+
+@media (min-width: 1500px) { :root { --container: 1360px; } }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-total) + 1rem);
+    padding-bottom: 1.75rem;
+  }
+  .hero__stats { display: none; }
+  .mobile-bar { display: none !important; }
+}
+
+@media print {
+  .site-header, .mobile-bar, .back-to-top, .scroll-progress,
+  .nav-backdrop, .toast, .modal, .help-bubble { display: none !important; }
+  body { background: #fff; color: #000; }
+  .hero { min-height: auto; }
+  .hero__overlay, .cta-band::after { display: none; }
+  a { text-decoration: underline; }
+}
+
+
+/* ============================================================
+   AUTH PROFILE — DESKTOP + MOBILE SIDEBAR
+   ============================================================ */
+
+/* Respect hidden attribute even if other styles override display */
+[data-auth-user][hidden],
+[data-auth-guest][hidden],
+[data-auth-logout][hidden] {
+  display: none !important;
+}
+
+/* Shared profile styling */
+.nav__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--h-text);
+}
+
+.nav__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--gold-soft), var(--gold));
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.nav__username {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Desktop profile */
+.nav__profile--mobile {
+  display: none;
+}
+
+.nav__profile--desktop {
+  display: flex;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Mobile sidebar profile */
+@media (max-width: 980px) {
+  .nav__profile--desktop {
+    display: none;
+  }
+
+  .nav__profile--mobile {
+    display: flex;
+    padding: 0 0 1.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav__profile--mobile .nav__avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 1.2rem;
+  }
+
+  .nav__profile--mobile .nav__username {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .nav__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .nav__actions .btn--auth {
+    width: 100%;
+  }
+}
+
+
+/* Desktop only */
+@media (min-width: 981px) {
+  .nav__profile--mobile {
+    display: none;
+  }
+
+  .nav__profile--desktop {
+    gap: 0;
+    margin-left: 0.5rem;
+  }
+
+  .nav__profile--desktop .nav__username {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   HELPING AGENT — DESKTOP BUBBLE (icon + label below)
+   ============================================================ */
+
+.help-bubble {
+  position: fixed;
+  right: max(1.5rem, var(--safe-right));
+  bottom: calc(1.5rem + var(--safe-bottom));
+  z-index: 118;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.help-bubble__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #EFC98A 0%, #D3A055 100%);
+  color: #241A0C;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 2px rgba(184, 133, 58, 0.20),
+    0 12px 28px -10px rgba(184, 133, 58, 0.55);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.help-bubble__icon svg { width: 26px; height: 26px; }
+
+.help-bubble__label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.help-bubble:hover .help-bubble__icon {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    0 2px 4px rgba(184, 133, 58, 0.22),
+    0 16px 32px -12px rgba(184, 133, 58, 0.65);
+}
+.help-bubble:active .help-bubble__icon { transform: scale(0.97); }
+
+/* Bubble hidden on tablet + mobile — sidebar link handles it there */
+@media (max-width: 980px) {
+  .help-bubble { display: none; }
+}
+
+/* Lift back-to-top above the bubble on desktop so they don't collide */
+@media (min-width: 981px) {
+  .back-to-top {
+    bottom: calc(1.5rem + 60px + 8px + 24px + 12px + var(--safe-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-bubble__icon { transition: none !important; }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true">
+  <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <a class="brand" href="#home" aria-label="Devbhoomi — Himachal Pradesh, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 19l6-9 3.6 5.2L15.5 11 21 19z" />
+          <path d="M8.6 10l1.4-2 1.4 2" />
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Devbhoomi</span>
+        <span class="brand__tag">Himachal Pradesh</span>
+      </span>
+    </a>
+
+    
+<nav class="nav" id="primaryNav" aria-label="Primary navigation">
+
+  <!-- Mobile sidebar profile -->
+  <div class="nav__profile nav__profile--mobile" data-auth-user hidden>
+    <span class="nav__avatar" data-auth-initial>A</span>
+    <span class="nav__username" data-auth-name>Abhishek</span>
+  </div>
+
+  <ul class="nav__list">
+    <li><a class="nav__link" href="#home">Home</a></li>
+    <li><a class="nav__link" href="#explore">Explore Himachal</a></li>
+    <li><a class="nav__link" href="#taxi-booking">Taxi Booking</a></li>
+    <li><a class="nav__link" href="#hotel-booking">Hotel Booking</a></li>
+    <li><a class="nav__link" href="#why">About Us</a></li>
+    <li><a class="nav__link" href="#contact">Contact Us</a></li>
+    <li><a class="nav__link" href="help.html">Helping Agent</a></li>
+  </ul>
+
+ <div class="nav__actions">
+
+  <button class="btn btn--auth" type="button"
+          data-open-auth data-auth-guest>
+    Login / Sign Up
+  </button>
+
+  <button class="btn btn--auth" type="button"
+          data-auth-logout hidden>
+    Logout
+  </button>
+
+  <!-- Desktop profile -->
+  <div class="nav__profile nav__profile--desktop" data-auth-user hidden>
+    <span class="nav__avatar" data-auth-initial>A</span>
+    <span class="nav__username" data-auth-name>Abhishek</span>
+  </div>
+
+</div>
+</nav>
+
+
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="hero__media">
+      <picture>
+        <source
+          media="(max-width: 720px)"
+          srcset="
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&h=1600&q=90&crop=entropy 800w,
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&h=2400&q=90&crop=entropy 1200w,
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&h=3200&q=90&crop=entropy 1600w
+          "
+          sizes="100vw"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=90"
+          srcset="
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=828&q=88 828w,
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1240&q=90 1240w,
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90 1600w,
+            https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=90 2400w
+          "
+          sizes="100vw"
+          alt="Snow-covered Himalayan peaks rising above the valleys of Himachal Pradesh"
+          width="2400" height="1600" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <p class="eyebrow">Himachal Pradesh · India</p>
+      <h1 class="hero__title">Discover the <em>Beauty</em> of Himachal Pradesh</h1>
+      <p class="hero__sub">
+        Explore breathtaking destinations, comfortable journeys, and memorable
+        stays across the mountains.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary-old" href="#explore">
+          Explore Himachal
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn btn--outline" href="#services">Taxi &amp; Hotel Booking</a>
+      </div>
+
+      <ul class="hero__stats" id="heroStats">
+        <li><strong data-count="12">0</strong><span>Districts</span></li>
+        <li><strong data-count="150" data-suffix="+">0</strong><span>Curated Stays</span></li>
+        <li><strong data-count="40" data-suffix="+">0</strong><span>Taxi Routes</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="eyebrow">Two ways to travel</p>
+        <h2 class="section__title">Book your journey, <em>your way</em></h2>
+        <p class="section__lead">
+          Taxi bookings and hotel bookings are separate experiences on purpose — each
+          one is built around how you actually travel through the mountains.
+        </p>
+      </header>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal" id="taxi-booking" style="--i:0">
+          <div class="service-card__media">
+            <img class="blur-up"
+              src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85"
+              srcset="
+                https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=82 800w,
+                https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85 1200w
+              "
+              sizes="(max-width: 980px) 100vw, 50vw"
+              alt="A modern white sedan taxi with a roof sign — clean, app-based cab style"
+              width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="service-card__badge">Taxi Booking</span>
+          </div>
+          <div class="service-card__body">
+            <span class="service-card__label">Service 01</span>
+            <h3 class="service-card__title">Tour &amp; Travels</h3>
+            <p class="service-card__text">
+              Find and book taxis for your journey across Himachal Pradesh.
+            </p>
+            <ul class="service-card__meta">
+              <li>Sedan · SUV · Hatchback</li>
+              <li>District-to-district</li>
+              <li>Hill-trained drivers</li>
+            </ul>
+            <a class="btn btn--primary service-card__btn" href="bus-route.html">
+              Explore Taxis
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal" id="hotel-booking" style="--i:1">
+          <div class="service-card__media">
+            <img class="blur-up"
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85"
+              srcset="
+                https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=82 800w,
+                https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85 1200w
+              "
+              sizes="(max-width: 980px) 100vw, 50vw"
+              alt="A mountain resort with valley views in Himachal Pradesh"
+              width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="service-card__badge">Hotel Booking</span>
+          </div>
+          <div class="service-card__body">
+            <span class="service-card__label">Service 02</span>
+            <h3 class="service-card__title">Hotel Booking</h3>
+            <p class="service-card__text">
+              Discover comfortable hotels and beautiful stays across Himachal Pradesh.
+            </p>
+            <ul class="service-card__meta">
+              <li>Resorts &amp; homestays</li>
+              <li>Valley-view rooms</li>
+              <li>Locally verified</li>
+            </ul>
+            <a class="btn btn--primary service-card__btn" href="hotel-results.html">
+              Explore Hotels
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section explore" id="explore">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="eyebrow">Explore Himachal</p>
+        <h2 class="section__title">Places worth <em>the climb</em></h2>
+        <p class="section__lead">
+          From colonial hill towns to high-altitude desert — every destination below
+          sits inside Himachal Pradesh, curated by people who live here.
+        </p>
+      </header>
+      <div class="dest-grid" id="destGrid"></div>
+    </div>
+  </section>
+
+  <section class="section why" id="why">
+    <div class="container">
+      <div class="why__grid">
+        <div class="why__aside reveal">
+          <p class="eyebrow">About us</p>
+          <h2 class="section__title">Built for Himachal, <em>nothing else</em></h2>
+          <p class="section__lead">
+            Devbhoomi is not a national booking aggregator. We only cover one state,
+            which means every route, stay and recommendation is genuinely local.
+          </p>
+          <a class="btn btn--primary" href="#contact">
+            Talk to our team
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <ul class="feature-list">
+          <li class="feature reveal" style="--i:0">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 19l6-9 3.6 5.2L15.5 11 21 19z" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Himachal, exclusively</h3>
+            <p class="feature__text">Every route, stay and recommendation sits inside Himachal Pradesh — never a generic national catalogue.</p>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="13" rx="2.5" />
+                <path d="M4 10.5h16M7 20v-2M17 20v-2" />
+                <circle cx="8" cy="14" r="1" />
+                <circle cx="16" cy="14" r="1" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Easy taxi booking</h3>
+            <p class="feature__text">Choose your district, set your pickup and confirm your taxi in under a minute.</p>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18V8M3 14h18v4M21 18v-3.5A2.5 2.5 0 0 0 18.5 12H11v2" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Curated stays</h3>
+            <p class="feature__text">Mountain resorts, heritage homestays and riverside cottages — hand-picked, not scraped.</p>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Simple booking flow</h3>
+            <p class="feature__text">Taxi and hotel bookings stay separate, so each step is clear, focused and uncluttered.</p>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H8l-4 2.5v-5A7.5 7.5 0 0 1 11.5 4h1A7.5 7.5 0 0 1 20 12z" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Direct assistance</h3>
+            <p class="feature__text">Talk to a real person from the hills when a plan needs to change mid-journey.</p>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+            </span>
+            <h3 class="feature__title">Local knowledge</h3>
+            <p class="feature__text">Seasonal advice, road conditions and the small detours that are actually worth taking.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-band__media">
+      <img
+        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85"
+        srcset="
+          https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=82 800w,
+          https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85 1600w
+        "
+        sizes="100vw"
+        alt="" aria-hidden="true" width="1600" height="1067" loading="lazy" decoding="async" />
+    </div>
+    <div class="container cta-band__inner reveal">
+      <p class="eyebrow">Ready when you are</p>
+      <h2 class="cta-band__title">The mountains are <em>calling</em></h2>
+      <p class="cta-band__text">
+        Plan a taxi journey, find a place to stay, or both — all within Himachal Pradesh.
+      </p>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="#taxi-booking">Book a Taxi</a>
+        <a class="btn btn--outline" href="hotel-results.html">Find a Hotel</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#home" aria-label="Devbhoomi — home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 19l6-9 3.6 5.2L15.5 11 21 19z" />
+              <path d="M8.6 10l1.4-2 1.4 2" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Devbhoomi</span>
+            <span class="brand__tag">Himachal Pradesh</span>
+          </span>
+        </a>
+        <p class="footer__desc">
+          A travel platform built only for Himachal Pradesh — taxi journeys across the
+          districts and stays worth waking up in.
+        </p>
+        <ul class="socials">
+          <li><a href="#" aria-label="Devbhoomi on Instagram" data-coming-soon="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a></li>
+          <li><a href="#" aria-label="Devbhoomi on Facebook" data-coming-soon="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H7v3h2v7h3v-7h2.5l.5-3H12V7.5a.5.5 0 0 1 .5-.5H15z" />
+            </svg>
+          </a></li>
+          <li><a href="#" aria-label="Devbhoomi on X" data-coming-soon="X (Twitter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+          </a></li>
+          <li><a href="#" aria-label="Devbhoomi on YouTube" data-coming-soon="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="4" /><path d="M11 9.8l4 2.2-4 2.2z" />
+            </svg>
+          </a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="Quick links">
+        <h3 class="footer__title">Quick Links</h3>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="#home">Home</a></li>
+          <li><a class="footer__link" href="#explore">Explore Himachal</a></li>
+          <li><a class="footer__link" href="#why">About Us</a></li>
+          <li><a class="footer__link" href="#contact">Contact Us</a></li>
+          <li><a class="footer__link" href="#" data-open-auth>Login / Sign Up</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Booking services">
+        <h3 class="footer__title">Services</h3>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="bus-route.html">Taxi Booking</a></li>
+          <li><a class="footer__link" href="hotel-results.html">Hotel Booking</a></li>
+        </ul>
+        <h3 class="footer__title footer__title--spaced">Popular Destinations</h3>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="#explore">Manali</a></li>
+          <li><a class="footer__link" href="#explore">Shimla</a></li>
+          <li><a class="footer__link" href="#explore">Spiti Valley</a></li>
+          <li><a class="footer__link" href="#explore">Dharamshala</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h3 class="footer__title">Get in Touch</h3>
+        <ul class="footer__contact">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span>Mall Road, Shimla<br />Himachal Pradesh 171001</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <a class="footer__link" href="tel:+919816000000">+91 98160 00000</a>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 7l8.5 6 8.5-6" />
+            </svg>
+            <a class="footer__link" href="mailto:hello@devbhoomi.travel">hello@devbhoomi.travel</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="year">2025</span> Devbhoomi Travels. All rights reserved.</p>
+      <p>Crafted in the Himalayas · Himachal Pradesh, India</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar" aria-label="Quick booking shortcuts">
+  <a class="mobile-bar__btn" href="#taxi-booking" data-haptic>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="13" rx="2.5" /><path d="M4 10.5h16M7 20v-2M17 20v-2" />
+      <circle cx="8" cy="14" r="1" /><circle cx="16" cy="14" r="1" />
+    </svg>
+    <span>Book Taxi</span>
+  </a>
+  <a class="mobile-bar__btn" href="#hotel-booking" data-haptic>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 18V8M3 14h18v4M21 18v-3.5A2.5 2.5 0 0 0 18.5 12H11v2" />
+    </svg>
+    <span>Find Hotel</span>
+  </a>
+</div>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" data-haptic>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+</button>
+
+<!-- Helping Agent bubble (desktop only) — icon + label below -->
+<a class="help-bubble" href="help.html" aria-label="Helping Agent">
+  <span class="help-bubble__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>
+      <path d="M21 16v2a4 4 0 0 1-4 4h-5"/>
+    </svg>
+  </span>
+  <span class="help-bubble__label">Helping Agent</span>
+</a>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true"
+     aria-labelledby="authTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" type="button" data-close-modal aria-label="Close dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <div class="auth-view" id="authMain">
+      <p class="eyebrow">Welcome to Devbhoomi</p>
+      <h2 class="modal__title" id="authTitle">Login or create an account</h2>
+      <p class="modal__text">Save your taxi requests and hotel bookings in one place.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab is-active" type="button" role="tab"
+                aria-selected="true" data-auth-tab="login">Login</button>
+        <button class="auth-tab" type="button" role="tab"
+                aria-selected="false" data-auth-tab="signup">Sign Up</button>
+      </div>
+
+      <form class="auth-form" id="loginForm" data-auth-pane="login" novalidate>
+        <div class="form-field">
+          <label for="loginId">Email or mobile number</label>
+          <input type="text" id="loginId" name="loginId" autocomplete="username"
+                 placeholder="you@example.com or 98xxxxxxxx" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="loginPassword"
+                 autocomplete="current-password" placeholder="Your password" required />
+        </div>
+        <div class="auth-row">
+          <a href="#" class="auth-link" data-auth-view="forgot">Forgot password?</a>
+        </div>
+        <button class="btn btn--primary auth-form__submit" type="submit" data-haptic>Login</button>
+        <p class="auth-form__note" id="loginNote" role="status" hidden></p>
+      </form>
+
+      <form class="auth-form" id="signupForm" data-auth-pane="signup" novalidate hidden>
+        <div class="form-field">
+          <label for="signupName">Full name</label>
+          <input type="text" id="signupName" name="signupName"
+                 autocomplete="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-field">
+          <label for="signupMobile">Mobile number</label>
+          <input type="tel" id="signupMobile" name="signupMobile"
+                 autocomplete="tel" inputmode="tel" placeholder="98xxxxxxxx" required />
+        </div>
+        <div class="form-field">
+          <label for="signupEmail">Email address</label>
+          <input type="email" id="signupEmail" name="signupEmail"
+                 autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" name="signupPassword"
+                 autocomplete="new-password" placeholder="At least 6 characters" required />
+        </div>
+        <div class="form-field">
+          <label for="signupConfirm">Confirm password</label>
+          <input type="password" id="signupConfirm" name="signupConfirm"
+                 autocomplete="new-password" placeholder="Re-enter your password" required />
+        </div>
+        <button class="btn btn--primary auth-form__submit" type="submit" data-haptic>Create Account</button>
+        <p class="auth-form__note" id="signupNote" role="status" hidden></p>
+      </form>
+    </div>
+
+    <div class="auth-view" id="authForgot" hidden>
+      <button class="auth-back" type="button" data-auth-view-back>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+      <p class="eyebrow">Reset password</p>
+      <h2 class="modal__title">Forgot your password?</h2>
+      <p class="modal__text">Enter the email linked to your account and we'll send you a reset link.</p>
+
+      <form class="auth-form" id="forgotForm" novalidate>
+        <div class="form-field">
+          <label for="forgotEmail">Email address</label>
+          <input type="email" id="forgotEmail" name="forgotEmail"
+                 autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+        </div>
+        <button class="btn btn--primary auth-form__submit" type="submit" data-haptic>Send reset link</button>
+        <p class="auth-form__note" id="forgotNote" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  const API_BASE =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1'
+    ? `http://${window.location.hostname}:4000`
+    : 'AUTH-RENDER-URL';
+  // AUTH API ROUTES
+  const AUTH_API = {
+    create: '/api/auth/create',
+    login: '/api/auth/login',
+    forgot: '/api/auth/forgot-link',
+    verify: '/api/auth/verify',
+    logout: '/api/auth/logout'
+  };
+
+  let authUser = null;
+  let pendingBookingUrl = null;
+  let closeAuthModal = null;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileQuery = window.matchMedia('(max-width: 980px)');
+  const phoneQuery = window.matchMedia('(max-width: 720px)');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const DESTINATIONS = [
+    { name: 'Manali', district: 'Kullu', description: 'Pine forests, Solang snow and the gateway to Rohtang.',
+      image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=85',
+      alt: 'Snow-capped mountains reflected in a lake near Manali' },
+    { name: 'Shimla', district: 'Shimla', description: 'Colonial architecture and the long walk down Mall Road.',
+      image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85',
+      alt: 'Sunlight falling through a tall deodar forest near Shimla' },
+    { name: 'Dharamshala', district: 'Kangra', description: 'Tibetan monasteries above the Kangra valley.',
+      image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85',
+      alt: 'Still mountain lake beneath the Dhauladhar range' },
+    { name: 'Dalhousie', district: 'Chamba', description: 'Quiet colonial hills, five hills in one town.',
+      image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=85',
+      alt: 'Sunbeams breaking over a forested Himalayan ridge' },
+    { name: 'Spiti Valley', district: 'Lahaul & Spiti', description: 'Cold desert, ancient gompas, endless stars.',
+      image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85',
+      alt: 'Snow-covered mountain under a starry night sky' },
+    { name: 'Kullu', district: 'Kullu', description: 'River valleys, orchards and the Beas running through.',
+      image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=85',
+      alt: 'Calm turquoise lake ringed by forested mountains' },
+    { name: 'Kasol', district: 'Kullu · Parvati Valley', description: 'Riverside cafés and the trailhead to Kheerganga.',
+      image: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=85',
+      alt: 'Winding mountain road through the Parvati Valley' },
+    { name: 'Chamba', district: 'Chamba', description: 'Temple town on the Ravi, older than most hill stations.',
+      image: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=85',
+      alt: 'Layered Himalayan ridges fading into the distance' }
+  ];
+
+  function escapeHtml(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function haptic(ms) {
+    if (navigator.vibrate) { try { navigator.vibrate(ms || 8); } catch (e) {} }
+  }
+
+  function initScrollProgress() {
+    const bar = $('#scrollProgressBar');
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop || window.scrollY;
+      const max = h.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(scrolled / max, 0), 1) : 0;
+      bar.style.transform = 'scaleX(' + ratio + ')';
+      ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
+  function initHeaderScroll() {
+    const header = $('#siteHeader');
+    if (!header) return;
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-stuck', y > 24);
+      if (mobileQuery.matches && !document.body.classList.contains('nav-open') && !document.body.classList.contains('modal-open')) {
+        if (y > 300 && y > lastY + 4) header.classList.add('is-hidden');
+        else if (y < lastY - 4 || y < 100) header.classList.remove('is-hidden');
+      } else {
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
+  function initNavigation() {
+    const toggle = $('#navToggle');
+    const nav = $('#primaryNav');
+    const backdrop = $('#navBackdrop');
+    if (!toggle || !nav) return;
+    let isOpen = false;
+    const setOpen = (open) => {
+      isOpen = open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+      if (backdrop) backdrop.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen));
+    if (backdrop) backdrop.addEventListener('click', () => setOpen(false));
+    $$('.nav__link, .btn--auth', nav).forEach(el => {
+      el.addEventListener('click', () => {
+        if (isOpen) setOpen(false);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) setOpen(false);
+    });
+  }
+
+  function initReveal() {
+    const items = $$('.reveal');
+    if (!items.length || prefersReducedMotion) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      items.forEach(el => io.observe(el));
+    } else {
+      items.forEach(el => el.classList.add('is-visible'));
+    }
+  }
+
+  function initBlurUp() {
+    const imgs = $$('img.blur-up');
+    imgs.forEach(img => {
+      if (img.complete && img.naturalWidth) {
+        img.classList.add('is-loaded');
+      } else {
+        img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+        img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+      }
+    });
+  }
+
+  function initHeroCounters() {
+    const stats = $('#heroStats');
+    if (!stats) return;
+    const els = $$('[data-count]', stats);
+    if (!els.length) return;
+    const animate = (el) => {
+      const target = parseFloat(el.dataset.count || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(step);
+    };
+    if (prefersReducedMotion) {
+      els.forEach(el => el.textContent = (el.dataset.count || '0') + (el.dataset.suffix || ''));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => io.observe(el));
+  }
+
+  function initDestinations() {
+    const grid = $('#destGrid');
+    if (!grid) return;
+    const html = DESTINATIONS.map((d, i) => `
+      <a class="dest-card reveal" href="#explore" data-dest="${escapeHtml(d.name)}" style="--i:${i}">
+        <div class="dest-card__media">
+          <img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.alt)}" loading="lazy" decoding="async" />
+        </div>
+        <div class="dest-card__body">
+          <span class="dest-card__district">${escapeHtml(d.district)}</span>
+          <h3 class="dest-card__title">${escapeHtml(d.name)}</h3>
+          <p class="dest-card__text">${escapeHtml(d.description)}</p>
+          <span class="dest-card__cta">
+            Plan a trip
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    `).join('');
+    grid.innerHTML = html;
+
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.dest-card');
+      if (!card) return;
+      haptic(8);
+    });
+  }
+
+  function initBackToTop() {
+    const btn = $('#backToTop');
+    if (!btn) return;
+    let ticking = false;
+    const update = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 600);
+      ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    btn.addEventListener('click', () => {
+      haptic(8);
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  function initMobileBar() {
+    const bar = $('#mobileBar');
+    if (!bar) return;
+    if (!phoneQuery.matches) return;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      bar.classList.toggle('is-visible', y > 500);
+      ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
+  function initComingSoon() {
+    $$('[data-coming-soon]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        toast(el.dataset.comingSoon + ' — coming soon');
+      });
+    });
+  }
+
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('is-visible'), 2600);
+  }
+
+  /* ---------- AUTH (placeholders — unchanged) ---------- */
+  function initAuth() {
+    const modal = $('#authModal');
+    if (!modal) return;
+    const panel = $('.modal__panel', modal);
+    const tabs = $$('[data-auth-tab]', modal);
+    const panes = $$('[data-auth-pane]', modal);
+    const views = {
+      main: $('#authMain'),
+      forgot: $('#authForgot')
+    };
+    let activeTab = 'login';
+
+    const setTab = (tab) => {
+      activeTab = tab;
+      tabs.forEach(t => {
+        const isActive = t.dataset.authTab === tab;
+        t.classList.toggle('is-active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      panes.forEach(p => {
+        const isActive = p.dataset.authPane === tab;
+        p.hidden = !isActive;
+      });
+    };
+
+    const setView = (view) => {
+      Object.entries(views).forEach(([k, el]) => {
+        if (!el) return;
+        el.hidden = k !== view;
+      });
+    };
+
+    const open = () => {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      setView('main');
+      setTab('login');
+      setTimeout(() => {
+        const first = $('#loginId');
+        if (first) first.focus();
+      }, 200);
+    };
+
+    const close = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    };
+
+    closeAuthModal = close;
+
+    $$('[data-open-auth]').forEach(el => {
+      el.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    });
+
+    $$('[data-close-modal]', modal).forEach(el => {
+      el.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => setTab(t.dataset.authTab));
+    });
+
+    $$('[data-auth-view]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        setView(el.dataset.authView);
+      });
+    });
+
+    $$('[data-auth-view-back]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        setView('main');
+      });
+    });
+
+    /* Form submissions — lightweight validation only, backend hooks remain */
+    const loginForm = $('#loginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = $('#loginId');
+        const pw = $('#loginPassword');
+        const note = $('#loginNote');
+        if (!id.value.trim() || !pw.value) {
+          if (note) {
+            note.textContent = 'Please enter your email / mobile and password.';
+            note.classList.add('is-error');
+            note.hidden = false;
+          }
+          return;
+        }
+        if (note) note.hidden = true;
+        toast('Login submitted');
+      });
+    }
+
+    const signupForm = $('#signupForm');
+    if (signupForm) {
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('#signupName');
+        const mobile = $('#signupMobile');
+        const email = $('#signupEmail');
+        const pw = $('#signupPassword');
+        const confirm = $('#signupConfirm');
+        const note = $('#signupNote');
+        if (!name.value.trim() || !mobile.value.trim() || !email.value.trim() || !pw.value || !confirm.value) {
+          if (note) {
+            note.textContent = 'Please fill in every field.';
+            note.classList.add('is-error');
+            note.hidden = false;
+          }
+          return;
+        }
+        if (pw.value !== confirm.value) {
+          if (note) {
+            note.textContent = 'Passwords do not match.';
+            note.classList.add('is-error');
+            note.hidden = false;
+          }
+          return;
+        }
+        if (note) note.hidden = true;
+        toast('Sign up submitted');
+      });
+    }
+
+    const forgotForm = $('#forgotForm');
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = $('#forgotEmail');
+        const note = $('#forgotNote');
+        if (!email.value.trim()) {
+          if (note) {
+            note.textContent = 'Please enter your email.';
+            note.classList.add('is-error');
+            note.hidden = false;
+          }
+          return;
+        }
+        if (note) note.hidden = true;
+        toast('Reset link sent');
+      });
+    }
+  }
+
+  function initHaptic() {
+    $$('[data-haptic]').forEach(el => {
+      el.addEventListener('pointerdown', () => haptic(6), { passive: true });
+    });
+  }
+
+  function initYear() {
+    const year = $('#year');
+    if (year) year.textContent = new Date().getFullYear();
+  }
+
+  function initAll() {
+    initScrollProgress();
+    initHeaderScroll();
+    initNavigation();
+    initBlurUp();
+    initHeroCounters();
+    initDestinations();   /* inject destination cards FIRST */
+    initReveal();         /* then observe — now includes injected cards */
+    initBackToTop();
+    initMobileBar();
+    initComingSoon();
+    initAuth();
+    initHaptic();
+    initYear();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
+</body>
+</html>
