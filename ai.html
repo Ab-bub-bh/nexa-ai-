@@ -120,6 +120,7 @@
       background: rgba(10, 11, 14, 0.6);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      gap: 12px;
     }
 
     .brand {
@@ -165,6 +166,27 @@
       letter-spacing: 0.02em;
     }
 
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .model-pill .status-dot {
+      width: 5px;
+      height: 5px;
+    }
+
     .status-dot {
       width: 6px;
       height: 6px;
@@ -172,6 +194,7 @@
       background: #4ADE80;
       box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
       animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -187,6 +210,7 @@
       place-items: center;
       color: var(--text-muted);
       transition: background 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -244,17 +268,36 @@
     }
 
     .welcome-mark {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
       display: grid;
       place-items: center;
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: 2.25rem;
       color: var(--bg);
       background: linear-gradient(135deg, var(--accent-soft), var(--accent));
-      margin-bottom: 20px;
-      box-shadow: 0 8px 32px -8px rgba(230, 180, 80, 0.4);
+      margin-bottom: 22px;
+      box-shadow: 0 8px 32px -8px rgba(230, 180, 80, 0.45);
+    }
+
+    .welcome-mark::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 26px;
+      border: 1px solid rgba(230, 180, 80, 0.25);
+      pointer-events: none;
+    }
+
+    .welcome-mark::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 32px;
+      border: 1px solid rgba(230, 180, 80, 0.1);
+      pointer-events: none;
     }
 
     .welcome-title {
@@ -626,37 +669,32 @@
     @media (max-width: 720px) {
       .app { max-width: 100%; }
 
-      /* Header */
       .app-header { padding: 12px 16px; }
       .icon-btn { width: 40px; height: 40px; }
+      .model-pill { display: none; }
 
-      /* Welcome hero — tighter */
       .welcome-hero { padding: 16px; }
       .welcome-title { font-size: 1.75rem; }
-      .welcome-mark { width: 56px; height: 56px; font-size: 1.75rem; margin-bottom: 16px; }
+      .welcome-mark { width: 60px; height: 60px; font-size: 1.9rem; margin-bottom: 18px; }
       .welcome-sub { font-size: 0.9rem; margin-bottom: 24px; }
       .welcome-chips { gap: 6px; }
       .chip { padding: 8px 14px; font-size: 0.8rem; }
 
-      /* Messages */
       .msg { max-width: 92%; }
       .msg-avatar { width: 28px; height: 28px; font-size: 0.7rem; }
       .msg-content { gap: 6px; }
       .msg-bubble { font-size: 0.9rem; padding: 10px 14px; }
 
-      /* Cards — fluid on small screens */
       .image-card { max-width: min(280px, 78vw); }
       .video-wrap { max-width: 100%; }
       .video-card { width: min(280px, 78vw); height: auto; aspect-ratio: 16 / 9; }
 
-      /* Chat area — smooth iOS scroll */
       .chat-area {
         padding: 16px;
         gap: 16px;
         -webkit-overflow-scrolling: touch;
       }
 
-      /* Composer — iOS zoom prevention (16px min) + 44px touch target */
       .composer { padding: 12px 16px calc(12px + var(--safe-bottom)); }
       .composer-box { padding: 5px 5px 5px 16px; }
       .composer-input { font-size: 16px; padding: 8px 0; }
@@ -690,7 +728,7 @@
       .chat-area { padding: 12px 16px; gap: 12px; }
       .composer { padding: 8px 16px calc(8px + var(--safe-bottom)); }
       .composer-hint { display: none; }
-      .welcome-mark { width: 44px; height: 44px; font-size: 1.4rem; margin-bottom: 10px; }
+      .welcome-mark { width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 12px; }
       .welcome-title { font-size: 1.4rem; }
       .welcome-sub { font-size: 0.82rem; margin-bottom: 16px; }
     }
@@ -712,10 +750,15 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">K</div>
         <div class="brand-text">
-          <h1>Kaizen AI</h1>
+          <h1>NEXA AI</h1>
           <p><span class="status-dot"></span> Chat &amp; Image Assistant</p>
         </div>
       </div>
+
+      <span class="model-pill">
+        <span class="status-dot"></span>
+        NEXA-1 · Online
+      </span>
 
       <button class="icon-btn" id="clearChatBtn" title="New chat" aria-label="Clear chat" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -733,7 +776,7 @@
           type="text"
           class="composer-input"
           id="chatInput"
-          placeholder="Message Kaizen AI…"
+          placeholder="Ask NEXA anything…"
           autocomplete="off"
         />
         <button class="composer-send" id="chatSendBtn" aria-label="Send message" type="button">
@@ -742,7 +785,7 @@
           </svg>
         </button>
       </div>
-      <p class="composer-hint">Kaizen AI can make mistakes. Verify important details.</p>
+      <p class="composer-hint">NEXA can make mistakes. Verify important details.</p>
     </footer>
 
   </div>
@@ -754,7 +797,7 @@
       /* BACKEND CONFIGURATION — unchanged */
       const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')
         ? 'http://localhost:5000'
-        : 'https://nexa-ai-pgs3.onrender.com';
+        : 'https://backend-92e8.onrender.com';
 
       /* DOM ELEMENTS */
       const chatMessages = document.getElementById('chatMessages');
@@ -774,13 +817,13 @@
         hero.id = 'welcomeHero';
         hero.innerHTML = `
           <div class="welcome-mark" aria-hidden="true">✦</div>
-          <h2 class="welcome-title">What can I help you with?</h2>
-          <p class="welcome-sub">I'm Kaizen AI — ask me anything, or describe an image and I'll generate it for you.</p>
+          <h2 class="welcome-title">Ready when you are.</h2>
+          <p class="welcome-sub">Chat about anything, or describe an idea and I'll turn it into an image.</p>
           <div class="welcome-chips">
-            <button class="chip" type="button" data-prompt="Explain quantum computing in simple words">Explain a concept</button>
-            <button class="chip" type="button" data-prompt="Write a short poem about the night sky">Write a poem</button>
-            <button class="chip" type="button" data-prompt="Generate an image of a futuristic city at sunset">✦ City at sunset</button>
-            <button class="chip" type="button" data-prompt="Generate an image of a cozy cabin in snowy mountains">✦ Snowy cabin</button>
+            <button class="chip" type="button" data-prompt="What causes auroras in the night sky?">Ask anything</button>
+            <button class="chip" type="button" data-prompt="Write a short story about a lost astronaut.">Write a story</button>
+            <button class="chip" type="button" data-prompt="Generate image">✦ Random image</button>
+            <button class="chip" type="button" data-prompt="Tell me an interesting fact about deep ocean life.">Share a fact</button>
           </div>
         `;
 
